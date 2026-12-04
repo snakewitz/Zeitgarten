@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zeitgarten</title>
+  <meta name="description" content="Ein Echtzeit-Gartenspiel durch die Zeitalter – verflucht von Königin Sefora.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@400;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-sun" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-memphis" aria-hidden="true"></div>
+
+  <header class="top">
+    <h1 class="logo">ZEITGARTEN</h1>
+    <div class="era-badge" id="eraBadge"></div>
+    <div class="res">
+      <div class="res-money" title="Ernte (Geld)"><span class="res-ico">◆</span><span id="money">0</span></div>
+      <button class="res-spl" id="splBtn" title="Zeitsplitter – sammle genug für den Zeitsprung">
+        <span class="spl-fill" id="splFill"></span>
+        <span class="spl-text" id="splText">⧗ 0 / 0</span>
+      </button>
+    </div>
+    <div class="top-btns">
+      <button class="icon-btn" id="pauseBtn" title="Pause (Leertaste)">⏸</button>
+      <button class="icon-btn" id="themeBtn" title="Hell/Dunkel umschalten">☀</button>
+      <button class="icon-btn" id="menuBtn" title="Menü">☰</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-wrap">
+      <div class="banner-area" id="bannerArea"></div>
+      <div class="board-card">
+        <div class="toolbar">
+          <button class="tool" id="handBtn" title="Hand: Gießen, Ernten, Verjagen (Esc)">✋ Hand</button>
+          <button class="tool" id="shovelBtn" title="Schaufel: Pflanze entfernen (S)">⛏ Schaufel</button>
+          <span class="tb-spacer"></span>
+          <span class="combo" id="combo"></span>
+        </div>
+        <div class="board" id="board">
+          <div class="grid" id="grid"></div>
+          <div class="fx-layer" id="fx"></div>
+          <div class="weather" id="weather"></div>
+          <div class="pause-overlay" id="pauseOverlay"><div>⏸ PAUSE<small>Klicken oder Leertaste zum Weiterspielen</small></div></div>
+        </div>
+        <div class="mechanic" id="mechanic"></div>
+        <div class="globals" id="globals"></div>
+      </div>
+      <div class="info" id="info"></div>
+    </section>
+
+    <aside class="side">
+      <nav class="tabs" id="tabs">
+        <button data-tab="seeds" class="active">🌱 Samen</button>
+        <button data-tab="shop">🔧 Werkstatt</button>
+        <button data-tab="market" id="marketTabBtn">🏪 Markt</button>
+        <button data-tab="almanac">📖 Almanach</button>
+        <button data-tab="relics">🏺 Relikte</button>
+      </nav>
+      <div class="tab-body" id="tab-seeds"></div>
+      <div class="tab-body hidden" id="tab-shop"></div>
+      <div class="tab-body hidden" id="tab-market"></div>
+      <div class="tab-body hidden" id="tab-almanac"></div>
+      <div class="tab-body hidden" id="tab-relics"></div>
+    </aside>
+  </main>
+
+  <div class="modal-back hidden" id="modalBack"><div class="modal" id="modal"></div></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
